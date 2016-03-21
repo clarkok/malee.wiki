@@ -53,3 +53,36 @@ $.post(
 );
 ```
 
+### 获取用户信息
+
+```
+URL:
+    GET /user/info
+返回值:
+    id:        用户 ID
+    name:      用户名
+    nickname:  用户昵称
+    photo:     用户头像的 URL
+    address:   用户地址
+    phone:     用户电话
+    balance:   用户余额
+```
+
+### 修改用户信息
+
+```
+URL:
+    POST /user/info
+参数:
+    token:     用户口令
+    password:  用户密码
+    nickname:  用户昵称
+    address:   用户地址
+    phone:     用户电话
+    photo:     用户头像的文件（可以直接用 <input type="FILE" name="photo" /> 标签
+    若不存在则可以不修改
+返回值:
+    code:      0 表示成功，否则为错误代码
+    msg:       错误代码，只有失败才返回
+    ...:       新的用户信息，参考上面一小节
+```
