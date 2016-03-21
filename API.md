@@ -13,6 +13,7 @@ URL:
 返回值:
     code:  0 表示成功，否则表示错误代码
     token: 用户口令，仅成功才有
+    role:  用户身份，仅成功才有，'seller' 表示商家，'customer' 表示顾客
     msg:   错误信息，仅失败才有
 ```
 
@@ -56,16 +57,28 @@ $.post(
 ### 获取用户信息
 
 ```
+获取自己的信息
 URL:
-    GET /user/info
+    GET /user/info?token=0123456789ABCDEF
 返回值:
     id:        用户 ID
     name:      用户名
+    role:      用户身份 'seller' 表示商家 'customer' 表示顾客，下同
     nickname:  用户昵称
     photo:     用户头像的 URL
     address:   用户地址
     phone:     用户电话
     balance:   用户余额
+
+获取他人的信息
+URL:
+    GET /user/<user id>/info
+返回值:
+    id:        用户 ID
+    name:      用户名
+    role:      用户身份
+    nickname:  用户昵称
+    photo:     用户头像的 URL
 ```
 
 ### 修改用户信息
@@ -85,4 +98,100 @@ URL:
     code:      0 表示成功，否则为错误代码
     msg:       错误代码，只有失败才返回
     ...:       新的用户信息，参考上面一小节
+```
+
+## 商店 `/shop`
+
+### 获取商店列表
+
+```
+URL:
+    GET /shop
+    无需登录
+返回值:
+    [
+      id:      商店 ID
+      owner:   商店拥有着 ID（应该是一个商家）
+      name:    商店名
+      desc:    商店描述
+      photo:   商店图片地址
+      phone:   商店电话
+      address: 商店地址
+    ]
+```
+
+### 获取商店信息
+
+```
+URL:
+    GET /shop/<shop id>
+返回值:
+    同上，但是仅返回一家商家
+```
+
+### 修改商店信息
+
+```
+URL:
+    POST /shop/<shop id>
+参数:
+    token
+    除了 id 之外都可以修改，类似修改用户信息，需要修改啥就传啥
+返回值:
+    code: 0 表示成功，否则为错误代码
+    msg:  错误信息，仅错误才有
+    若成功则返回新的商店信息 
+```
+
+## 商品 `/item`
+
+### 单个商品的
+
+···
+URL:
+    GET /item/<item id>
+返回值:
+    id:     商品 ID
+    owner:  商品所属商家 ID
+    shop:   商品所属商店 ID
+    name:   商品名
+    desc:   商品描述
+    price:  商品价格
+    photo:  商品图片的 URL
+···
+
+### 罗列商店内的商品
+
+```
+URL:
+    GET /shop/<shop id>/item
+返回值:
+    [
+      商品信息，如上
+    ]
+```
+
+### 修改商品
+
+```
+URL:
+    POST /item/<item id>
+参数返回值如上面修改商店和用户信息的，但是要带上 token
+```
+
+## 订单信息 '/order'
+
+// TO BE DONE
+
+## 搜索
+
+```
+URL:
+    GET /search?q=<keywords>
+    空格用 + 号代替
+返回:
+    {
+      shop: [ 商店信息 ]
+      item: [ 商品信息 ]
+    }
 ```
