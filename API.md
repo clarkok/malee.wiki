@@ -150,15 +150,18 @@ URL:
     page_start: 需要返回的最小 ID，默认为 0
     page_count: 一页中的商店数量，默认为 10
 返回值:
-    [
-      id:      商店 ID
-      owner:   商店拥有着 ID（应该是一个商家）
-      name:    商店名
-      desc:    商店描述
-      photo:   商店图片地址
-      phone:   商店电话
-      address: 商店地址
-    ]
+    code
+    msg
+    shops
+      [
+        id:      商店 ID
+        owner:   商店拥有着 ID（应该是一个商家）
+        name:    商店名
+        desc:    商店描述
+        photo:   商店图片地址
+        phone:   商店电话
+        address: 商店地址
+      ]
 ```
 
 ### 获取商店信息
