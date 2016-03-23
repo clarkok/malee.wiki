@@ -170,7 +170,9 @@ URL:
 URL:
     GET /shop/<shop id>
 返回值:
-    同上，但是仅返回一家商家
+    code
+    msg
+    shop
 ```
 
 ### 修改商店信息
