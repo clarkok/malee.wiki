@@ -146,6 +146,9 @@ $.ajax({
 URL:
     GET /shop
     无需登录
+参数:
+    page_start: 需要返回的最小 ID
+    page_count: 一页中的商店数量，默认为 10
 返回值:
     [
       id:      商店 ID
