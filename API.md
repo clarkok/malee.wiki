@@ -61,14 +61,18 @@ $.post(
 URL:
     GET /user/info?token=0123456789ABCDEF
 返回值:
-    id:        用户 ID
-    name:      用户名
-    role:      用户身份 'seller' 表示商家 'customer' 表示顾客，下同
-    nickname:  用户昵称
-    photo:     用户头像的 URL
-    address:   用户地址
-    phone:     用户电话
-    balance:   用户余额
+    code:      0 表示成功 否则为错误代码
+    user:
+      {
+        id:        用户 ID
+        name:      用户名
+        role:      用户身份 'seller' 表示商家 'customer' 表示顾客，下同
+        nickname:  用户昵称
+        photo:     用户头像的 URL
+        address:   用户地址
+        phone:     用户电话
+        balance:   用户余额
+      }
 
 获取他人的信息
 URL:
