@@ -157,7 +157,6 @@ URL:
         id:      商店 ID
         owner:   商店拥有着 ID（应该是一个商家）
         name:    商店名
-        desc:    商店描述
         photo:   商店图片地址
         phone:   商店电话
         address: 商店地址
@@ -172,7 +171,7 @@ URL:
 返回值:
     code
     msg
-    shop
+    shop，加上 desc
 ```
 
 ### 修改商店信息
@@ -251,7 +250,7 @@ URL:
     msg
     items
       [
-        商品信息，如上
+        商品信息，除了 desc
       ]
 ```
 
