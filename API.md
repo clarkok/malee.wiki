@@ -174,7 +174,7 @@ URL:
 
 ```
 URL:
-    POST /shop/<shop id>
+    PUT /shop/<shop id>
 参数:
     token
     除了 id 之外都可以修改，类似修改用户信息，需要修改啥就传啥
@@ -182,6 +182,20 @@ URL:
     code: 0 表示成功，否则为错误代码
     msg:  错误信息，仅错误才有
     若成功则返回新的商店信息 
+```
+
+### 新建商店
+
+```
+URL:
+    POST /shop
+参数:
+    token
+    除了 id, owner 之外都可以提供，其中 name 为必须
+返回值:
+    code
+    msg
+    若成功则返回新商店信息
 ```
 
 ## 商品 `/item`
