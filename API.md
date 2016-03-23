@@ -241,7 +241,7 @@ URL:
 
 ```
 URL:
-    GET /shop/<shop id>/item
+    GET /shop/<shop id>/items
 参数:
     page_start
     page_count
