@@ -59,7 +59,7 @@ $.post(
 ```
 获取自己的信息
 URL:
-    GET /user/info?token=0123456789ABCDEF
+    GET /user?token=0123456789ABCDEF
 返回值:
     code:      0 表示成功 否则为错误代码
     msg
@@ -77,7 +77,7 @@ URL:
 
 获取他人的信息
 URL:
-    GET /user/<user id>/info
+    GET /user/<user id>
 返回值:
     code
     msg
@@ -91,11 +91,26 @@ URL:
       }
 ```
 
+### 注册新用户
+
+```
+URL:
+    POST /user
+参数:
+    name:       用户名，必填
+    password:   用户密码，必填
+    ... 其他选填
+返回值:
+    code
+    msg
+    user
+```
+
 ### 修改用户信息
 
 ```
 URL:
-    POST /user/info
+    PUT /user
 参数:
     token:     用户口令
     password:  用户密码
@@ -108,6 +123,19 @@ URL:
     code:      0 表示成功，否则为错误代码
     msg:       错误代码，只有失败才返回
     ...:       新的用户信息，参考上面一小节
+```
+
+示例：
+
+```
+$.ajax({
+    method: 'PUT',
+    data: {
+        token: '0123456789ABCDEF',
+        ....
+    },
+    success: function () {}
+});
 ```
 
 ## 商店 `/shop`
