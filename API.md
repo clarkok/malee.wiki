@@ -224,13 +224,18 @@ URL:
 URL:
     GET /item/<item id>
 返回值:
-    id:     商品 ID
-    owner:  商品所属商家 ID
-    shop:   商品所属商店 ID
-    name:   商品名
-    desc:   商品描述
-    price:  商品价格
-    photo:  商品图片的 URL
+    code
+    msg
+    item
+      {
+        id:     商品 ID
+        owner:  商品所属商家 ID
+        shop:   商品所属商店 ID
+        name:   商品名
+        desc:   商品描述
+        price:  商品价格
+        photo:  商品图片的 URL
+      }
 ```
 
 ### 罗列商店内的商品
@@ -238,10 +243,16 @@ URL:
 ```
 URL:
     GET /shop/<shop id>/item
+参数:
+    page_start
+    page_count
 返回值:
-    [
-      商品信息，如上
-    ]
+    code
+    msg
+    items
+      [
+        商品信息，如上
+      ]
 ```
 
 ### 修改商品
