@@ -254,12 +254,30 @@ URL:
       ]
 ```
 
+### 新增商品
+
+```
+URL:
+    POST /shop/<shop id>/item
+返回值:
+    code
+    msg
+    item
+```
+
 ### 修改商品
 
 ```
 URL:
-    POST /item/<item id>
+    PUT /item/<item id>
 参数返回值如上面修改商店和用户信息的，但是要带上 token
+```
+
+### 删除商品
+
+```
+URL:
+    DELETE /item/<item id>
 ```
 
 ## 订单信息 '/order'
