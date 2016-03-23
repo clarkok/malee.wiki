@@ -62,6 +62,7 @@ URL:
     GET /user/info?token=0123456789ABCDEF
 返回值:
     code:      0 表示成功 否则为错误代码
+    msg
     user:
       {
         id:        用户 ID
@@ -78,11 +79,16 @@ URL:
 URL:
     GET /user/<user id>/info
 返回值:
-    id:        用户 ID
-    name:      用户名
-    role:      用户身份
-    nickname:  用户昵称
-    photo:     用户头像的 URL
+    code
+    msg
+    user:
+      {
+        id:        用户 ID
+        name:      用户名
+        role:      用户身份
+        nickname:  用户昵称
+        photo:     用户头像的 URL
+      }
 ```
 
 ### 修改用户信息
