@@ -282,7 +282,40 @@ URL:
 
 ## 订单信息 '/order'
 
-// TO BE DONE
+### 新建订单
+
+```
+URL:
+    POST /shop/<shop_id>/order
+参数:
+    token
+    item_list: {
+        [item.id]: [item.numbers]
+    }
+返回:
+    code
+    order: {
+        id,
+        shop: 与上面的 shop 信息相同
+        item_list,
+        total,
+        secret: 6 位数字，用于确认收货
+    }
+    msg
+```
+
+### 获取订单信息
+
+```
+URL:
+    GET /order/<order_id>
+返回:
+    code
+    order
+    msg
+NOTE:
+    只能获取自己为该订单顾客的订单
+```
 
 ## 搜索
 
