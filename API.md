@@ -299,9 +299,9 @@ URL:
     POST /shop/<shop_id>/order
 参数:
     token
-    item_list: {
+    item_list: JSON.stringify({
         [item.id]: [item.numbers]
-    }
+    })
 返回:
     code
     order: {
