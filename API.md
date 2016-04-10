@@ -315,6 +315,7 @@ URL:
                 }
             ]
         total,
+        state: 0 表示已取消, 1 表示未付款, 2 表示用户已付款但商家未确认, 3 表示商家已确认, 4 表示已送达
         secret: 6 位数字，用于确认收货
     }
     msg
@@ -343,7 +344,34 @@ URL:
     orders
     msg
 NOTE:
-    如果当前用户
+    如果当前用户是 customer，则会获取到他下的订单，如果当前用户是 seller，则会获取到他的所有商店收到的订单
+```
+
+### 取消 / 付款 / 确认 订单
+
+```
+URL:
+    POST /order/<order_id>/ (cancel / pay / confirm)
+参数:
+    token
+返回:
+    code
+    order: 改变状态之后的订单
+    msg
+```
+
+### 送达订单
+
+```
+URL:
+    POST /order/<order_id>/deliver
+参数:
+    token
+    secret: 顾客提供的订单 secret ，与订单中的 secret 相符合，才能送达成功
+返回:
+    code
+    order
+    msg
 ```
 
 ## 搜索
