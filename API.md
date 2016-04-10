@@ -297,7 +297,13 @@ URL:
     order: {
         id,
         shop: 与上面的 shop 信息相同
-        item_list,
+        item_list: 这里是一个数组（而非提交的时候是一个对象）
+            [
+                {
+                    item: 是上面的 item 信息
+                    number: 该商品的数量
+                }
+            ]
         total,
         secret: 6 位数字，用于确认收货
     }
@@ -315,6 +321,11 @@ URL:
     msg
 NOTE:
     只能获取自己为该订单顾客的订单
+```
+
+### 获取订单列表
+
+```
 ```
 
 ## 搜索
