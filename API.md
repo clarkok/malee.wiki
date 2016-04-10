@@ -1,5 +1,15 @@
 # API
 
+## 关于 token
+
+所有需要用户登录信息的请求都要求带上 token ，token 可以出现在三个地方，都能被接受：
+
+1. 在 url 后面，比如 GET /shop?token=ABCDEFG...
+2. 在 POST 的 data 中，比如 POST /shop/1/order, { token: 'ABCDEFG', item_list: {...} }
+3. 在 cookie 中
+
+三个地方只要出现了任何一处都能被接受
+
 ## 用户 `/user`
 
 ### 登陆
@@ -314,7 +324,7 @@ URL:
 
 ```
 URL:
-    GET /order/<order_id>
+    GET /order/<order_id>?token
 返回:
     code
     order
@@ -326,6 +336,14 @@ NOTE:
 ### 获取订单列表
 
 ```
+URL:
+    GET /order?token
+返回:
+    code
+    orders
+    msg
+NOTE:
+    如果当前用户
 ```
 
 ## 搜索
